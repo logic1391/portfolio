@@ -1,17 +1,5 @@
-/* Chakras: a slowly turning Konark wheel behind the portrait, and a different faint chakra in every tile.
+/* Chakras: a different faint chakra in every tile.
    Faint at rest, a little stronger on hover. Lines are black SVG; dark mode inverts them. */
-
-/* Konark wheel behind the portrait */
-.portrait .tex-wheel {
-  position: absolute; width: 130%; aspect-ratio: 1; left: 50%; top: 50%; translate: -50% -50%;
-  background: url(chakras/konark-wheel.svg) center / contain no-repeat;
-  opacity: .035; pointer-events: none;
-  transition: opacity .5s ease; animation: wheel 90s linear infinite;
-}
-.portrait:hover .tex-wheel { opacity: .11; }
-:root[data-theme="dark"] .portrait .tex-wheel { filter: invert(1); }
-.portrait .shape, .portrait img { z-index: 1; }
-@keyframes wheel { to { rotate: 360deg; } }
 
 /* A chakra watermark inside every information tile (design set per tile in script.js) */
 .card { position: relative; isolation: isolate; overflow: hidden; }
@@ -59,5 +47,29 @@
 .contact h2 { box-shadow: inset 0 3px 0 rgba(255,255,255,.55), inset 0 -4px 0 rgba(0,0,0,.08), 0 8px 0 color-mix(in srgb, var(--acid) 62%, #000 38%), 0 22px 34px -14px rgba(0,0,0,.35); }
 
 @media (prefers-reduced-motion: reduce) {
-  .portrait .tex-wheel, .card::after, .work-card::after { animation: none; }
+  .card::after, .work-card::after { animation: none; }
+}
+
+/* Hero portrait: outlined "Build. Test. Ship. Repeat." beside the photo, faint until hovered */
+.portrait .shape { z-index: 1; }
+.portrait > img { z-index: 2; }
+.hero-words { position: absolute; inset: 0; z-index: 0; pointer-events: none; opacity: .3; transition: opacity .6s ease; }
+.portrait:hover .hero-words { opacity: 1; }
+@media (hover: none) { .hero-words { opacity: .45; } }
+.hero-words .tl, .hero-words .tr { position: absolute; top: 50%; translate: 0 -50%; display: flex; flex-direction: column; gap: 6px; }
+.hero-words .tl { left: 4%; align-items: flex-start; }
+.hero-words .tr { right: 4%; align-items: flex-end; }
+.hero-words span {
+  font: 400 clamp(28px, 4.2vw, 58px)/1 var(--f-display); text-transform: uppercase;
+  color: transparent; -webkit-text-stroke: 1.6px color-mix(in srgb, var(--ink) 26%, transparent);
+}
+.hero-words .tl span:nth-child(2), .hero-words .tr span:nth-child(1) {
+  color: color-mix(in srgb, var(--violet) 14%, transparent);
+  -webkit-text-stroke-color: color-mix(in srgb, var(--violet) 70%, transparent);
+}
+@media (max-width: 1000px) {
+  .hero-words .tl, .hero-words .tr { flex-direction: row; writing-mode: vertical-rl; gap: 4px; }
+  .hero-words .tl { left: 3%; rotate: 180deg; }
+  .hero-words .tr { right: 3%; }
+  .hero-words span { font-size: clamp(22px, 5.2vw, 48px); }
 }

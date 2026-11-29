@@ -1,0 +1,10 @@
+/* Fixed Konark wheel watermark behind the page: stays in place while scrolling */
+.wm { position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; }
+.wm::before {
+  content: ""; position: absolute; width: 110vmin; aspect-ratio: 1; right: -38vmin; bottom: -38vmin;
+  background: url(watermarks/konark-wheel.svg) center / contain no-repeat;
+  opacity: .06; animation: wmSpin 240s linear infinite;
+}
+:root[data-theme="dark"] .wm { filter: invert(1) brightness(1.6); }
+@keyframes wmSpin { to { rotate: 360deg; } }
+@media (prefers-reduced-motion: reduce) { .wm::before { animation: none; } }

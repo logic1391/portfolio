@@ -361,7 +361,7 @@ a.project:hover, .skill:hover, .pitch:hover, .xp:hover, .certs-card:hover { box-
 .skills-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 20px; }
 .skill-card { grid-column: span 2; }
 .skill-card.wide { grid-column: span 3; }
-.skills-grid > .skill-card:last-child { grid-column: 1 / -1; }
+.skills-grid > .skill-card:last-child { grid-column: span 2; }
 .skill-card.wide { background-image: radial-gradient(500px 220px at 90% 0%, color-mix(in srgb, var(--acid) 14%, transparent), transparent 70%); }
 .skill-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 18px; }
 .skill-head h3 { font-size: 19px; }
