@@ -20,7 +20,7 @@ Personal portfolio of Aditya Raj. Success is a recruiter leaving with a clear pi
 
 ## Positioning
 
-He builds software and he tests it. At Ethara AI he runs Docker-based benchmarks that check whether LLM agents' code fixes actually pass tests (fail-to-pass, pass-to-pass analysis, regression detection); on his own time he ships full-stack apps. Most junior portfolios show only the building half.
+He builds software and he tests it. At Ethara AI he worked on Docker-based benchmarks that check whether LLM agents' code fixes actually pass tests (fail-to-pass, pass-to-pass analysis, regression detection); on his own time he ships full-stack apps. Most junior portfolios show only the building half.
 
 ## Operating Context
 
@@ -28,7 +28,7 @@ Visitors read on laptops and phones, often from a link in an application. No log
 
 ## Capabilities and Constraints
 
-- Current role: Software Engineer at Ethara AI, Gurugram, since May 2026 (the résumé PDF still says "Full-Stack Developer"; the site uses "Software Engineer" by the owner's choice).
+- Most recent role: Software Engineer at Ethara AI, Gurugram, May 2026 – November 2026.
 - Education: B.Tech CSE (Cloud Computing & ML), Babu Banarasi Das University, Lucknow, 2022–2026.
 - The résumé PDF must not be published on the site or in the repository.
 - Phone number and street address must not appear on the site.
